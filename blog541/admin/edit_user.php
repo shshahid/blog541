@@ -21,10 +21,12 @@ else {
                 <input type="hidden" name="prev_avatar_name" value="<?= $user['avatar'] ?>">
                 <input type="text" name="fname" value="<?= $user['fname'] ?>" placeholder="First Name">
                 <input type="text" name="lname" value="<?= $user['lname'] ?>"placeholder="Last Name">
-                <select name="is_admin" id="">
-                    <option value="0" <?= ($user['is_admin'] == 0) ? 'selected' : '' ?>>Author</option>
-                    <option value="1" <?= ($user['is_admin'] == 1) ? 'selected' : '' ?>>Admin</option>
-                </select>
+                <?php if($user['is_admin'] == 1): ?>
+                    <select name="is_admin" id="">
+                        <option value="0" <?= ($user['is_admin'] == 0) ? 'selected' : '' ?>>Author</option>
+                        <option value="1" <?= ($user['is_admin'] == 1) ? 'selected' : '' ?>>Admin</option>
+                    </select>
+                <?php endif ?>
                 <div class="form_control">
                     <label for="avatar">Edit Profile Image</label>
                     <input type="file" name="avatar" id="avatar">
