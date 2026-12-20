@@ -3,6 +3,25 @@ Shazman Shahid
 Database Systems  
 SUNY Polytechnic Institute  
 
+## Running the code
+To reproduce the results, there is some initial setup needed before being able to run the code.  
+
+First, you must install XAMPP (https://www.apachefriends.org/). During installation, only Apache, MySQL, PHP, phpMyAdmin is required.
+When that is done, open the XAMPP Control Panel, and click on "Start" for Apache and MySQL.  
+
+Then, download the code and the .sql file. Take the whole "blog541" folder and go to your installed XAMPP folder (default: C:\xampp\), and place "blog541" in the "htdocs" directory (so you end up with C:\xampp\htdocs\blog541). Now you can open this folder in Visual Studio Code (VSC) to see the code. In VSC, download the following extensions:  
+1. PHP Intelephense (for PHP code)
+2. Live Server (developmental local server with live reload)
+3. PHP Server (serve PHP project)
+
+Open the /blog541/index.php in VSC. First, on the bottom of VSC, press the "Go Live" button. Then right click anywhere in the code and click "PHP Server: Serve Project." This should automatically open the the local host IP which shows up as the "listing directory" which shows that it is working.  
+
+Now you need to set up database access. Open http://localhost/phpmyadmin/, on the top click "User accounts" then under New click "Add User account." Make the User name "blog541admin" and the Password "admin1234" and check "Create database with same name and grant all privileges" and check "Grant all privileges on wildcard name (username\_%)." and check "Check all" for Global privileges.  
+
+Now you need to import the database file (blog541.sql). On the side, click New, and enter blog541 for the Database name and press Create. Then at the top click "Import" then upload the file and click import at the bottom of the page. You should see successful queries.
+
+Now that everything is set up, you can open the website link: http://localhost/blog541/ which should open the blog website! You should be able to click through and use the website as intended.  
+
 ## Description
 A simple blogging platform, which allows viewing posts, log in, creating posts, and admin mode allows managing users and categories. Allows CRUD operations for Posts, Users, and Categories (ADD, EDIT, and DELETE).  
 
@@ -31,23 +50,18 @@ There are 6 sections in the dashboard:
 - Add Category: Redirects to the add category page, which you can fill in to add a new category.
 - Manage Categories: Displays all categories' title. Has edit and delete buttons. Edit redirects to edit page which allows you to update category information (title, description). Delete removes the category, AND ALSO makes all posts under this category "Uncategorized".
 
-All items are dynamically fetched from the MySQL database! There are also success and error messages for each operation, such as signing up, logging in, addding/editing/deleting posts,users, and categories.
+All items are dynamically fetched from the MySQL database! There are also success and error messages for each operation, such as signing up, logging in, addding/editing/deleting posts,users, and categories.  
 
-## Running the code
-To reproduce the results, there is some initial setup needed before being able to run the code.  
+DATABASES:  
+The database consists of 3 tables:  
+- Users: id, fname, lname, username, email, password, avatar, is_admin
+- Categories: id, title, description
+- Posts: id, title, body, thumbnail, date_time, category_id, author_id
+Variable types: int (id), varchar (all text variables, like name, title, etc.), and tinyint (is_admin boolean).  
 
-First, you must install XAMPP (https://www.apachefriends.org/). During installation, only Apache, MySQL, PHP, phpMyAdmin is required.
-When that is done, open the XAMPP Control Panel, and click on "Start" for Apache and MySQL.  
+The posts table also needs to hold the author's user id, and the corresponding category id.  
+So, after creating the posts table, it was altered to make category_id and author_id foreign keys to the Categories and Users tables, respectively.  
 
-Then, download the code and the .sql file. Take the whole "blog541" folder and go to your installed XAMPP folder (default: C:\xampp\), and place "blog541" in the "htdocs" directory (so you end up with C:\xampp\htdocs\blog541). Now you can open this folder in Visual Studio Code (VSC) to see the code. In VSC, download the following extensions:  
-1. PHP Intelephense (for PHP code)
-2. Live Server (developmental local server with live reload)
-3. PHP Server (serve PHP project)
-
-Open the /blog541/index.php in VSC. First, on the bottom of VSC, press the "Go Live" button. Then right click anywhere in the code and click "PHP Server: Serve Project." This should automatically open the the local host IP which shows up as the "listing directory" which shows that it is working.  
-
-Now you need to set up database access. Open http://localhost/phpmyadmin/, on the top click "User accounts" then under New click "Add User account." Make the User name "blog541admin" and the Password "admin1234" and check "Create database with same name and grant all privileges" and check "Grant all privileges on wildcard name (username\_%)." and check "Check all" for Global privileges.  
-
-Now you need to import the database file (blog541.sql). On the side, click New, and enter blog541 for the Database name and press Create. Then at the top click "Import" then upload the file and click import at the bottom of the page. You should see successful queries.
-
-Now that everything is set up, you can open the website link: http://localhost/blog541/ which should open the blog website! You should be able to click through and use the website as intended.  
+The queries are shown below, along with the execution screenshot in phpMyAdmin:  
+ALTER TABLE posts ADD CONSTRAINT FK_blog_category FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE SET NULL;  
+ALTER TABLE posts ADD CONSTRAINT FK_blog_author FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE CASCADE;  
