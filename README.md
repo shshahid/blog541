@@ -71,7 +71,6 @@ The database consists of 3 tables:
 Variable types: int (id), varchar (all text variables, like name, title, etc.), and tinyint (is_admin boolean).  
 
 The posts table also needs to hold the author's user id, and the corresponding category id.  
-So, after creating the posts table, it was altered to make category_id and author_id foreign keys to the Categories and Users tables, respectively.  
-The queries are shown below:  
+So, after creating the posts table, it was altered to make category_id and author_id foreign keys to the Categories and Users tables, respectively. These queries are shown below:  
 ALTER TABLE posts ADD CONSTRAINT FK_blog_category FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE SET NULL;  
 ALTER TABLE posts ADD CONSTRAINT FK_blog_author FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE CASCADE;  
