@@ -22,12 +22,14 @@ Now you need to import the database file (blog541.sql). On the side, click New, 
 
 Now that everything is set up, you can open the website link: http://localhost/blog541/ which should open the blog website! You should be able to click through and use the website as intended.  
 
+![Blog page](docs/images/blog_page_1.png)
+
 ## Description
 A simple blogging platform, which allows viewing posts, log in, creating posts, and admin mode allows managing users and categories. Allows CRUD operations for Posts, Users, and Categories (ADD, EDIT, and DELETE).  
 
 I used HTML, CSS  for frontend, PHP for backend, MySQL/MariaDB for the database which is managed with phpMyAdmin, and I used Apache (XAMPP) with Live Server + PHP Server extensions in VSC for testing. This allowed me to directly test the code, with live reloads, as a locally hosted website.  
 
-FEATURES:  
+__FEATURES__:  
 NAVIGATION BAR:  
 Home page: A simple title page that is an intro/home to the website  
 
@@ -52,7 +54,7 @@ There are 6 sections in the dashboard:
 
 All items are dynamically fetched from the MySQL database! There are also success and error messages for each operation, such as signing up, logging in, addding/editing/deleting posts,users, and categories.  
 
-DATABASE:  
+__DATABASE__:  
 The database consists of 3 tables:  
 - Users: id, fname, lname, username, email, password, avatar, is_admin
 - Categories: id, title, description
