@@ -52,7 +52,7 @@ There are 6 sections in the dashboard:
 
 All items are dynamically fetched from the MySQL database! There are also success and error messages for each operation, such as signing up, logging in, addding/editing/deleting posts,users, and categories.  
 
-DATABASES:  
+DATABASE:  
 The database consists of 3 tables:  
 - Users: id, fname, lname, username, email, password, avatar, is_admin
 - Categories: id, title, description
