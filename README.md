@@ -20,7 +20,16 @@ Now you need to set up database access. Open http://localhost/phpmyadmin/, on th
 
 Now you need to import the database file (blog541.sql). On the side, click New, and enter blog541 for the Database name and press Create. Then at the top click "Import" then upload the file and click import at the bottom of the page. You should see successful queries.
 
-Now that everything is set up, you can open the website link: http://localhost/blog541/ which should open the blog website! You should be able to click through and use the website as intended.  
+Now that everything is set up, you can open the website link: http://localhost/blog541/ which should open the blog website! You should be able to click through and use the website as intended. If using the imported database, the login for each user is given below (the passwords are just the first name followed by 1234 i.e. john1234) so you can use them:  
+| user | password | admin |
+|---|---|---|
+| jdoe1 | john1234 | yes |
+| janed2 | jane1234 | yes |
+| rroe | richard1234 | no |
+| beckyb | becky1234 | no |
+| mpolo | marco1234 | no |
+| pablopc | pablo1234 | no |
+| bboni | benito1234 | no |
 
 ![Blog page](docs/images/blog_page_1.png)
 
