@@ -1,6 +1,6 @@
 # Blog541: A Simple Blogging Platform
 Shazman Shahid  
-Database Systems  
+CS 541: Database Systems  
 SUNY Polytechnic Institute  
 
 ## Running the code
